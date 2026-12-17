@@ -1,556 +1,487 @@
 <!DOCTYPE html>
-<!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
-<!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
-<!--[if gt IE 8]><!--> <html lang="en" class="no-js"> <!--<![endif]-->
-    <head>
-    	<!-- meta character set -->
-        <meta charset="utf-8">
-		<!-- Always force latest IE rendering engine or request Chrome Frame -->
-        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-        <title>cbhami Data Portfolio</title>		
-		<!-- Meta Description -->
-        <meta name="description" content="cbhami Data Portfolio">
-        <meta name="keywords" content="one page, single page, onepage, responsive, parallax, creative, business, html5, css3, css3 animation">
-        <meta name="author" content="Cole Hamilton">
-		
-		<!-- Mobile Specific Meta -->
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-		
-		<!-- CSS
-		================================================== -->
-		
-		<link href='http://fonts.googleapis.com/css?family=Open+Sans:400,300,700' rel='stylesheet' type='text/css'>
-		
-		<!-- Fontawesome Icon font -->
-        <link rel="stylesheet" href="css/font-awesome.min.css">
-		<!-- bootstrap.min -->
-        <link rel="stylesheet" href="css/jquery.fancybox.css">
-		<!-- bootstrap.min -->
-        <link rel="stylesheet" href="css/bootstrap.min.css">
-		<!-- bootstrap.min -->
-        <link rel="stylesheet" href="css/owl.carousel.css">
-		<!-- bootstrap.min -->
-        <link rel="stylesheet" href="css/slit-slider.css">
-		<!-- bootstrap.min -->
-        <link rel="stylesheet" href="css/animate.css">
-		<!-- Main Stylesheet -->
-        <link rel="stylesheet" href="css/main.css">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cole Hamilton | Data and People Analytics Portfolio</title>
+  <meta name="description" content="Data and people analytics portfolio of Cole Hamilton, Ph.D.: Power BI, Tableau and Looker Studio dashboards, Python and R notebooks, and NLP projects.">
+  <meta name="author" content="Cole Hamilton">
+  <meta property="og:title" content="Cole Hamilton | Data and People Analytics Portfolio">
+  <meta property="og:description" content="Dashboards, notebooks and analytics projects by Cole Hamilton, Ph.D.">
+  <meta property="og:image" content="img/Hamilton_Cole_B_SDSD.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/font-awesome.min.css">
+  <style>
+    :root {
+      --ink: #14213d;
+      --ink-soft: #3d4a63;
+      --muted: #6b7489;
+      --bg: #ffffff;
+      --bg-alt: #f4f6fa;
+      --line: #e3e7ef;
+      --accent: #1f6feb;
+      --accent-dark: #1554b8;
+      --radius: 12px;
+      --shadow: 0 6px 24px rgba(20, 33, 61, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 17px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-dark); text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
 
-		<!-- Modernizer Script for old Browsers -->
-        <script src="js/modernizr-2.6.2.min.js"></script>
+    /* Navigation */
+    header.nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    header.nav .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-weight: 700; font-size: 1.15rem; color: var(--ink); letter-spacing: -0.01em; }
+    .brand:hover { text-decoration: none; color: var(--ink); }
+    nav ul { list-style: none; display: flex; gap: 1.6rem; margin: 0; padding: 0; }
+    nav a { color: var(--ink-soft); font-weight: 500; font-size: 0.95rem; }
+    nav a:hover { color: var(--accent); text-decoration: none; }
+    .menu-toggle { display: none; background: none; border: 0; font-size: 1.4rem; color: var(--ink); cursor: pointer; }
 
-    </head>
-	
-    <body id="body">
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #14213d 0%, #1f3a68 60%, #1f6feb 140%);
+      color: #fff;
+      padding: 88px 0 96px;
+    }
+    .hero .container { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.8rem; font-weight: 600; color: #9fc2ff; margin: 0 0 12px; }
+    .hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.3rem); line-height: 1.12; margin: 0 0 18px; letter-spacing: -0.02em; }
+    .hero p.lead { font-size: 1.15rem; color: #d6e2f5; max-width: 560px; margin: 0 0 30px; }
+    .hero-photo {
+      width: 100%; max-width: 330px; aspect-ratio: 4 / 5; object-fit: cover;
+      border-radius: 18px; justify-self: center; object-position: center 30%;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      border: 4px solid rgba(255, 255, 255, 0.15);
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: #fff; color: var(--ink); }
+    .btn-primary:hover { color: var(--ink); background: #e8efff; }
+    .btn-ghost { border: 1.5px solid rgba(255, 255, 255, 0.55); color: #fff; }
+    .btn-ghost:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
-		<!-- preloader -->
-		<div id="preloader">
-            <div class="loder-box">
-            	<div class="battery"></div>
-            </div>
-		</div>
-		<!-- end preloader -->
+    /* Sections */
+    section { padding: 84px 0; }
+    section.alt { background: var(--bg-alt); }
+    .section-head { max-width: 680px; margin: 0 0 44px; }
+    .section-head h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 0 0 10px; letter-spacing: -0.015em; }
+    .section-head p { color: var(--muted); margin: 0; }
 
-        <!--
-        Fixed Navigation
-        ==================================== -->
-        <header id="navigation" class="navbar-inverse navbar-fixed-top animated-header">
-            <div class="container">
-                <div class="navbar-header">
-                    <!-- responsive nav button -->
-					<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-						<span class="sr-only">Toggle navigation</span>
-						<span class="icon-bar"></span>
-						<span class="icon-bar"></span>
-						<span class="icon-bar"></span>
-                    </button>
-					<!-- /responsive nav button -->
-					
-					<!-- logo -->
-					<h1 class="navbar-brand">
-						<a href="#body">cbhami</a>
-					</h1>
-					<!-- /logo -->
-                </div>
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
+    .about-grid p { color: var(--ink-soft); margin: 0 0 16px; }
+    .facts { list-style: none; padding: 24px; margin: 0; background: var(--bg-alt); border-radius: var(--radius); border: 1px solid var(--line); }
+    .facts li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); font-size: 0.97rem; }
+    .facts li:last-child { border-bottom: 0; }
+    .facts i { color: var(--accent); width: 20px; text-align: center; margin-top: 4px; }
 
-				<!-- main nav -->
-                <nav class="collapse navbar-collapse navbar-right" role="navigation">
-                    <ul id="nav" class="nav navbar-nav">
-                        <li><a href="#body">Home</a></li>
-                        <li><a href="#Skills">Skills</a></li>
-						<li><a href="#resume">Resume</a></li>
-                        <li><a href="#portfolio">portfolio</a></li>
-                        <li><a href="#price">Notebooks</a></li>
-                        <li><a href="#social">Social</a></li>
-                    </ul>
-                </nav>
-				<!-- /main nav -->
-				
-            </div>
-        </header>
-        <!--
-        End Fixed Navigation
-        ==================================== -->
-		
-		<main class="site-content" role="main">
-		
-        <!--
-        Home Slider
-        ==================================== -->
-		
-		<section id="home-slider">
-            <div id="slider" class="sl-slider-wrapper">
+    /* Skills */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 26px; box-shadow: var(--shadow);
+    }
+    .card .icon {
+      width: 46px; height: 46px; border-radius: 10px; display: grid; place-items: center;
+      background: #e8efff; color: var(--accent); font-size: 1.25rem; margin-bottom: 16px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--ink-soft); font-size: 0.96rem; }
 
-				<div class="sl-slider">
-				
-					<div class="sl-slide" data-orientation="horizontal" data-slice1-rotation="-25" data-slice2-rotation="-25" data-slice1-scale="2" data-slice2-scale="2">
+    /* Certifications */
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .badge { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 0.9rem; font-weight: 500; color: var(--ink-soft); }
+    .embed-frame { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); overflow: hidden; }
 
-						<div class="bg-img bg-img-1"></div>
+    /* Projects */
+    .project { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .project .thumb { aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-alt); border-bottom: 1px solid var(--line); }
+    .project .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+    .project:hover .thumb img { transform: scale(1.04); }
+    .project .body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+    .tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+    .project .links { margin-top: auto; padding-top: 16px; display: flex; gap: 16px; font-size: 0.92rem; font-weight: 600; }
 
-						<div class="slide-caption">
-                            <div class="caption-content">
-                                <h2 class="animated fadeInDown">Cole's Data Portfolio</h2>
-                                <span class="animated fadeInDown">Thank You for Taking a Look!</span>
-                            </div>
-                        </div>
-						
-					</div>
-					
-					<div class="sl-slide" data-orientation="vertical" data-slice1-rotation="10" data-slice2-rotation="-15" data-slice1-scale="1.5" data-slice2-scale="1.5">
-					
-						<div class="bg-img bg-img-2"></div>
-						<div class="slide-caption">
-                            <div class="caption-content">
-                                <h2>Cbhami's Github Page</h2>
-                                <span>Explore my Github Repo!</span>
-                                <a href="https://github.com/Cbhami/Coraline" class="btn btn-blue btn-effect">Github Page </a>
-                            </div>
-                        </div>
-						
-					</div>
-					
-					<div class="sl-slide" data-orientation="horizontal" data-slice1-rotation="3" data-slice2-rotation="3" data-slice1-scale="2" data-slice2-scale="1">
-						
-						<div class="bg-img bg-img-3"></div>
-						<div class="slide-caption">
-                            <div class="caption-content">
-                                <h2>Cole B Hamilton's LinkedIn</h2>
-                                <span>Connect with me on LinkedIn!</span>
-                                <a href="https://www.linkedin.com/in/hamiltoncole/" class="btn btn-blue btn-effect">Connect</a>
-                            </div>
-                        </div>
+    /* Notebooks */
+    .nb-list { list-style: none; margin: 14px 0 0; padding: 0; }
+    .nb-list li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 0.96rem; }
+    .nb-list li:first-child { border-top: 0; }
+    .nb-list i { color: var(--muted); margin-right: 8px; }
 
-					</div>
+    /* Connect / footer */
+    .connect { background: var(--ink); color: #fff; text-align: center; }
+    .connect h2 { margin: 0 0 10px; font-size: clamp(1.7rem, 3vw, 2.2rem); }
+    .connect p { color: #c3cde0; margin: 0 auto 28px; max-width: 560px; }
+    .connect .btn-row { justify-content: center; }
+    footer { background: #0e182d; color: #8d98b0; text-align: center; padding: 22px 0; font-size: 0.88rem; }
 
-				</div><!-- /sl-slider -->
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
 
-                <!-- 
-                <nav id="nav-arrows" class="nav-arrows">
-                    <span class="nav-arrow-prev">Previous</span>
-                    <span class="nav-arrow-next">Next</span>
-                </nav>
-                -->
-                
-                <nav id="nav-arrows" class="nav-arrows hidden-xs hidden-sm visible-md visible-lg">
-                    <a href="javascript:;" class="sl-prev">
-                        <i class="fa fa-angle-left fa-3x"></i>
-                    </a>
-                    <a href="javascript:;" class="sl-next">
-                        <i class="fa fa-angle-right fa-3x"></i>
-                    </a>
-                </nav>
-                
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero .container, .about-grid { grid-template-columns: 1fr; }
+      .hero-photo { max-width: 240px; order: -1; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .menu-toggle { display: block; }
+      nav ul {
+        display: none; position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: #fff; border-bottom: 1px solid var(--line);
+      }
+      nav ul.open { display: flex; }
+      nav li a { display: block; padding: 14px 4%; }
+      .grid-3 { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+      .hero { padding: 56px 0 64px; }
+    }
+  </style>
+</head>
+<body>
 
-				<nav id="nav-dots" class="nav-dots visible-xs visible-sm hidden-md hidden-lg">
-					<span class="nav-dot-current"></span>
-					<span></span>
-					<span></span>
-				</nav>
-
-			</div><!-- /slider-wrapper -->
-		</section>
-		
-        <!--
-        End Home SliderEnd
-        ==================================== -->
-			
-			<!-- about section -->
-			<section id="about" >
-				<div class="container">
-					<div class="row">
-						<div class="col-md-4 wow animated fadeInLeft">
-						<div class="col-md-7 col-md-offset-1 wow animated fadeInRight">
-							<div class="welcome-block">
-								<h3>Welcome To My Site</h3>								
-						     	 <div class="message-body">
-									<img src="img/Hamilton_Cole_B_CIV_H&S.jpg" class="pull-left" alt="MSG Hamilton">
-						       		<p>Welcome to my public site! Here I have a list of projects I am working on. I have a variety of data visualization projects published through Power Bi, IBM Cognos, and Google Data Studio, which can be access through the links below. I have also listed a section including my favorite Jupyter Notebooks with a few fun projects. Please let me know your thoughts and feedback! </p>
-						     	 </div>
-						    </div>
-						</div>
-					</div>
-				</div>
-			</section>
-			<!-- end about section -->
-			
-			
-			<!-- Skills section -->
-			<section id="Skills">
-				<div class="container">
-					<div class="row">
-					
-						<div class="sec-title text-center">
-							<h2 class="wow animated bounceInLeft">Skills</h2>
-							<p class="wow animated bounceInRight">Lifelong learner always picking up new skills!</p>
-						</div>
-						
-						<div class="col-md-3 col-sm-6 col-xs-15 text-center wow animated zoomIn">
-							<div class="Skills-item">
-								<div class="Skills-icon">
-									<i class="fa fa-bar-chart fa-2x"></i>
-								</div>
-								<h3>Data Viz</h3>
-								<p>Skilled in Data Viz platforms such as Power Bi, Tableau, Looker Data Studio, and MS Excel.</p>
-							</div>
-						</div>
-					
-						<div class="col-md-3 col-sm-6 col-xs-15 text-center wow animated zoomIn" data-wow-delay="0.3s">
-							<div class="Skills-item">
-								<div class="Skills-icon">
-									<i class="fa fa-file-code-o fa-2x"></i>
-								</div>
-								<h3>Well Spoken</h3>
-								<p>Versed in multiple coding languages. Python, R, HTML5, C, C++, M, DAX, MD, SQL. </p>
-							</div>
-						</div>
-						
-						<div class="w-100"></div>
-
-						<div class="col-md-3 col-sm-6 col-xs-12 text-center wow animated zoomIn" data-wow-delay="0.9s">
-							<div class="Skills-item">
-								<div class="Skills-icon">
-									<i class="fa fa-users fa-3x"></i>
-								</div>
-								<h3>Teaching Platforms</h3>
-								<p>Experience in Blackboard Ultra, Microsoft Teams, BrightSpace D2L, and Canvas. </p>
-							</div>
-						</div>
-					
-						<div class="col-md-3 col-sm-6 col-xs-12 text-center wow animated zoomIn" data-wow-delay="0.9s">
-							<div class="Skills-item">
-								<div class="Skills-icon">
-									<i class="fa fa-database fa-3x"></i>
-								</div>
-								
-								<h3>Data Analysis</h3>
-								<p>Experienced in data analysis and reporting. Skilled in apply multiple programs and languages to analyzing, cleaning, and presenting findings.</p>							
-							</div>
-						</div>
-						
-					</div>
-				</div>
-			</section>
-			<!-- end Skills section -->
-			<!-- Resume section -->
-			<section id="resume">
-				<div class="container">
-					<div class="row">
-					
-						<div class="sec-title text-center">
-							<h2 class="wow animated bounceInLeft">Resume and Certifications</h2>
-
-							
-						</div>
-
-					<!--	<iframe title="Certification Tracker Public" width="900" height="1073.5" src="https://app.powerbi.com/view?r=eyJrIjoiZmU5ODU1MWYtODUzYS00ZTVhLWI1YjItZjgxMjhhYWI4NjZjIiwidCI6ImRkMjQ2ZTRhLTU0MzQtNGUxNS04YWUzLTkxYWQ5Nzk3YjIwOSIsImMiOjN9&pageName=ReportSection8e1f091d381603402041" frameborder="0" allowFullScreen="true"></iframe>
-	    -->
-					<div class='tableauPlaceholder' id='viz1673458746937' style='position: relative'><noscript><a href='#'><img alt='Certification Dashboard ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;My&#47;MyCertificationTracker&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='MyCertificationTracker&#47;Dashboard1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;My&#47;MyCertificationTracker&#47;Dashboard1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1673458746937');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else { vizElement.style.width='100%';vizElement.style.height='1227px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
-			</section>
-			<!-- end Resume section -->
-			<!-- portfolio section -->
-<!-- Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-
-<!-- WOW.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
-<script>
-  new WOW().init();
-</script>
-
-<!-- Portfolio Section -->
-<section id="portfolio">
-  <div class="container">
-    <div class="row">
-    
-      <div class="sec-title text-center wow animate__animated animate__fadeInDown">
-        <h2>Featured Projects</h2>
-        <p>A few of my favorite projects are listed below. Take a look!</p>
-      </div>
-
-      <ul class="project-wrapper wow animate__animated animate__fadeInUp">
-
-        <li class="portfolio-item">
-          <img src="img/portfolio/item.jpg" class="img-responsive" alt="Power Bi visualizations of running data including Distance by Month, Avg Speed, and Day of Week trends.">
-          <figcaption class="mask">
-            <h3>Power Bi MapMyRun Dashboard</h3>
-            <p>A look at five years of data from my MapMyRun app.</p>
-          </figcaption>
-          <ul class="external">
-            <li><a class="fancybox" title="Power Bi MapMyRun Dashboard" data-fancybox-group="works" href="img/portfolio/item.jpg"><i class="fa fa-search"></i></a></li>
-            <li><a href="https://app.powerbi.com/view?r=eyJrIjoiMjUzZjU5ZDYtNmQ3ZC00MWMxLTk3OWMtZmIwNDM3YzM1NjMwIiwidCI6ImRkMjQ2ZTRhLTU0MzQtNGUxNS04YWUzLTkxYWQ5Nzk3YjIwOSIsImMiOjN9&pageName=ReportSection"><i class="fa fa-link"></i></a></li>
-          </ul>
-        </li>
-
-        <li class="portfolio-item">
-          <img src="img/portfolio/item2.jpg" class="img-responsive" alt="Data cleaned with pandas, uploaded to Google Sheets via API, visualized with Looker.">
-          <figcaption class="mask">
-            <h3>Looker Data Studio MapMyRun Dashboard</h3>
-            <p>A deeper look at my MapMyRun data using Google tools.</p>
-          </figcaption>
-          <ul class="external">
-            <li><a class="fancybox" title="Looker Data Studio MapMyRun Dashboard" href="img/portfolio/item2.jpg" data-fancybox-group="works"><i class="fa fa-search"></i></a></li>
-            <li><a href="https://datastudio.google.com/s/ri5Ximf2H-Q"><i class="fa fa-link"></i></a></li>
-          </ul>
-        </li>
-
-        <li class="portfolio-item">
-          <img src="img/portfolio/item3.jpg" class="img-responsive" alt="Visualization of 10 years of Netflix viewing history.">
-          <figcaption class="mask">
-            <h3>Netflix Dashboard</h3>
-            <p>A fun look at my Netflix viewing history over ten years.</p>
-          </figcaption>
-          <ul class="external">
-            <li><a class="fancybox" title="Netflix Dashboard" data-fancybox-group="works" href="img/portfolio/item3.jpg"><i class="fa fa-search"></i></a></li>
-            <li><a href="#"><i class="fa fa-link"></i></a></li>
-          </ul>
-        </li>
-
-        <li class="portfolio-item">
-          <img src="img/portfolio/item4.jpg" class="img-responsive" alt="Customer churn insights visualized in Power Bi.">
-          <figcaption class="mask">
-            <h3>Customer Churn Dashboard</h3>
-            <p>This is my Customer Churn Dashboard used in a competition.</p>
-          </figcaption>
-          <ul class="external">
-            <li><a class="fancybox" title="Customer Churn Dashboard" data-fancybox-group="works" href="img/portfolio/item4.jpg"><i class="fa fa-search"></i></a></li>
-            <li><a href="https://app.powerbi.com/view?r=eyJrIjoiMGQ5NzhiMDktNmQyNS00ZDZiLWIwMjgtZjI1YWRlNWJhZGI0IiwidCI6ImRkMjQ2ZTRhLTU0MzQtNGUxNS04YWUzLTkxYWQ5Nzk3YjIwOSIsImMiOjN9&pageName=ReportSection"><i class="fa fa-link"></i></a></li>
-          </ul>
-        </li>
-
-        <li class="portfolio-item">
-          <img src="img/portfolio/item5.jpg" class="img-responsive" alt="NLP and text analysis of dissertation using Python.">
-          <figcaption class="mask">
-            <h3>Natural Language Processing Project</h3>
-            <p>Text analysis of my dissertation using NLP methods in Python.</p>
-          </figcaption>
-          <ul class="external">
-            <li><a class="fancybox" title="NLP Project Folder" data-fancybox-group="works" href="img/portfolio/item5.jpg"><i class="fa fa-search"></i></a></li>
-            <li><a href="https://github.com/Cbhami/Coraline/tree/master/NLP/NLP%20Dissertation"><i class="fa fa-link"></i></a></li>
-          </ul>
-        </li>
-
-        <li class="portfolio-item">
-          <img src="img/portfolio/item6.jpg" class="img-responsive" alt="Financial vehicle sales data analyzed by product and region.">
-          <figcaption class="mask">
-            <h3>Power Bi for Financial Data Analysis</h3>
-            <p>Analyzing vehicle sales by country, product, and sector in Power Bi.</p>
-          </figcaption>
-          <ul class="external">
-            <li><a class="fancybox" title="Power Bi for Financial Data Analysis" data-fancybox-group="works" href="img/portfolio/item6.jpg"><i class="fa fa-search"></i></a></li>
-            <li><a href="https://app.powerbi.com/view?r=eyJrIjoiMjE1YWY1OGYtYmRhOS00MDgwLTk5M2UtYWYwNWI2NTQ0MTljIiwidCI6ImRkMjQ2ZTRhLTU0MzQtNGUxNS04YWUzLTkxYWQ5Nzk3YjIwOSIsImMiOjN9&pageName=ReportSection"><i class="fa fa-link"></i></a></li>
-          </ul>
-        </li>
-
-      </ul>
-
+  <header class="nav">
+    <div class="container">
+      <a class="brand" href="#top">Cole Hamilton</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><i class="fa fa-bars"></i></button>
+      <nav aria-label="Main">
+        <ul id="menu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#notebooks">Notebooks</a></li>
+          <li><a href="#connect">Connect</a></li>
+        </ul>
+      </nav>
     </div>
-  </div>
-</section>
-			<!-- end portfolio section -->
-			
-			
-			
-			<!-- Jupyer section -->
-			<section id="price">
-				<div class="container">
-					<div class="row">
-					
-						<div class="sec-title text-center wow animated fadeInDown">
-							<h2>Jupyter Notebooks</h2>
-							<p>My favorite Jupyter Notebooks</p>
-						</div>
-						
-						<div class="col-md-4 wow animated fadeInUp">
-							<div class="price-table text-center">
-								<span>SQL Notebooks </span>
-								<div class="value">
-								
-									<li><a href="https://colab.research.google.com/drive/1BZiqMf3lpS0YWhmtWpPXvavTHaccEOxa">MySQL Python Connection</a></li>
-									<li><a href="https://colab.research.google.com/drive/1y55ZVGFQ_0mztMtsXhY2Qq8MNACSnWZU">AWS Python Connector</a></li>
+  </header>
 
-								</div>
-							</div>
-						</div>
-						
-						<div class="col-md-4 wow animated fadeInUp" data-wow-delay="0.4s">
-							<div class="price-table text-center">
-								<span>R Notebooks</span>
-								<div class="value">
-									
-									<li><a href="https://colab.research.google.com/drive/1XnXGfJJnM3niCFauOFGbODufSuJOaBoV">R Running Notebook</a></li>
-									
-									<li><a href="https://colab.research.google.com/drive/1XnXGfJJnM3niCFauOFGbODufSuJOaBoV">R Machine Learning Notebook</a></li>
-									
-								</div>
-							</div>
-						</div>
-						
-						<div class="col-md-4 wow animated fadeInUp" data-wow-delay="0.8s">
-							<div class="price-table text-center">
-								<span>Python Notebooks</span>
-								<div class="value">
-									
-									<li><a href="https://colab.research.google.com/drive/1VsqOUbZ1MB8njpQoZJvtFhjvBtgMUE4N">Python Regression Notebook</a></li>
+  <main id="top">
 
-									<li><a href="https://colab.research.google.com/drive/1Vss1yAj0T2hpzloN6lXkdf1misImvg3q">Python IBM EDA & Supervised ML Notebook</a></li>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div>
+          <p class="eyebrow">Data and People Analytics Portfolio</p>
+          <h1>Turning workforce and operational data into decisions leaders can act on.</h1>
+          <p class="lead">I'm Cole Hamilton, Ph.D., an HR leader, Army veteran and educator who builds dashboards, analyses and notebooks in Power BI, Tableau, Python, R and SQL.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#projects"><i class="fa fa-bar-chart"></i> View projects</a>
+            <a class="btn btn-ghost" href="https://github.com/Cbhami/Coraline/blob/657c246797feeea137a6347bb24ae90ef19550f0/Resume%20Resources/Cole%20Hamilton%20Resume%20MAY%2025%20vda.pub.pdf" target="_blank" rel="noopener"><i class="fa fa-file-text-o"></i> Resume</a>
+          </div>
+        </div>
+        <img class="hero-photo" src="img/Hamilton_Cole_B_SDSD.jpeg" alt="Portrait of Cole Hamilton">
+      </div>
+    </section>
 
-									<li><a href="https://colab.research.google.com/drive/1djpthkszlGtqOq1CMzXioYBXYzjc8wJX
-										">Python Twitter Notebook</a></li>
+    <!-- About -->
+    <section id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <div class="section-head" style="margin-bottom: 20px;">
+            <h2>About</h2>
+          </div>
+          <p>Thanks for stopping by. This site collects the data projects I build on my own time: dashboards in Power BI, Tableau and Looker Studio, plus the Jupyter notebooks I use to explore, clean and model data in Python, R and SQL.</p>
+          <p>My day job is human resources leadership, and before that I spent 21 years in the U.S. Army, most of it in talent acquisition. Both taught me the same thing: good data only matters when it helps someone make a better decision. That's the goal behind every project here.</p>
+          <p>I also teach graduate and doctoral courses, so clear explanation is part of how I work. Feedback on anything you see is always welcome.</p>
+        </div>
+        <ul class="facts reveal">
+          <li><i class="fa fa-graduation-cap"></i><span>Ph.D., Business Administration (Human Resources); MBA; M.A., Management and Leadership</span></li>
+          <li><i class="fa fa-users"></i><span>HR leadership, workforce planning and people analytics</span></li>
+          <li><i class="fa fa-flag"></i><span>21-year U.S. Army veteran, Sergeants Major Academy graduate</span></li>
+          <li><i class="fa fa-certificate"></i><span>PMP, SHRM-SCP, Microsoft Power BI Data Analyst Associate</span></li>
+          <li><i class="fa fa-book"></i><span>Graduate and doctoral faculty</span></li>
+        </ul>
+      </div>
+    </section>
 
-									<li><a href="https://colab.research.google.com/drive/1ampucUxuMhKBH2fpeGxODhh2G1TwNaoI">NLP Great Gatsby - Monty Python - Sherlock Holmes</a></li>
+    <!-- Skills -->
+    <section id="skills" class="alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Skills</h2>
+          <p>A lifelong learner, always picking up something new.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card reveal">
+            <div class="icon"><i class="fa fa-bar-chart"></i></div>
+            <h3>Data Visualization</h3>
+            <p>Power BI, Tableau, Looker Studio and Excel dashboards built for decision makers, not just analysts.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon"><i class="fa fa-code"></i></div>
+            <h3>Programming</h3>
+            <p>Python, R, SQL, DAX, Power Query (M), HTML/CSS, C and C++, and Markdown.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon"><i class="fa fa-database"></i></div>
+            <h3>Data Analysis</h3>
+            <p>Cleaning, exploring and modeling data, from regression and supervised machine learning to NLP, and presenting what it means.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon"><i class="fa fa-line-chart"></i></div>
+            <h3>People Analytics</h3>
+            <p>Workforce planning, staffing, retention and HR reporting that connect people data to operational results.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon"><i class="fa fa-tasks"></i></div>
+            <h3>Project and Process</h3>
+            <p>PMP and Disciplined Agile certified, with Lean Six Sigma process improvement experience.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon"><i class="fa fa-graduation-cap"></i></div>
+            <h3>Teaching Platforms</h3>
+            <p>Blackboard Ultra, Brightspace D2L, Canvas and Microsoft Teams.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-								</div>
-							</div>
-						</div>
-		
-					</div>
-				</div>
-			</section>
-			<!-- end Price section -->
-			
-			<!-- Social section -->
-			<section id="social" class="parallax">
-				<div class="overlay">
-					<div class="container">
-						<div class="row">
-						
-							<div class="sec-title text-center white wow animated fadeInDown">
-								<h2>Follow Me!</h2>
-								<p>Check out my resume or follow me below!</p>
-							</div>
-							
-							<ul class="social-button">
-								<li class="wow animated zoomIn"><a href="https://www.linkedin.com/in/hamiltoncole/"><i class="fa fa-thumbs-up fa-2x"></i></a></li>
-								<li class="wow animated zoomIn" data-wow-delay="0.3s"><a href="https://twitter.com/Cbhami02"><i class="fa fa-twitter fa-2x"></i></a></li>
-								
-								<li class="wow animated zoomIn" data-wow-delay="0.6s"><a href="https://github.com/Cbhami/Coraline/blob/657c246797feeea137a6347bb24ae90ef19550f0/Resume%20Resources/Cole%20Hamilton%20Resume%20MAY%2025%20vda.pub.pdf"><i class="fa fa-file fa-2x"></i></a></li>							
-							</ul>
-							
-						</div>
-					</div>
-				</div>
-			</section>
-			<!-- end Social section -->
-			
-			<!-- Contact section 
-			<section id="contact" >
-				<div class="container">
-					<div class="row">
-						
-						<div class="sec-title text-center wow animated fadeInDown">
-							<h2>Contact</h2>
-							<p>Leave a Message</p>
-						</div>
-						
-						
-						<div class="col-md-7 contact-form wow animated fadeInLeft">
-							<form action="#" method="post">
-								<div class="input-field">
-									<input type="text" name="name" class="form-control" placeholder="Your Name...">
-								</div>
-								<div class="input-field">
-									<input type="email" name="email" class="form-control" placeholder="Your Email...">
-								</div>
-								<div class="input-field">
-									<input type="text" name="subject" class="form-control" placeholder="Subject...">
-								</div>
-								<div class="input-field">
-									<textarea name="message" class="form-control" placeholder="Messages..."></textarea>
-								</div>
-						       	<button type="submit" id="submit" class="btn btn-blue btn-effect">Send</button>
-							</form>
-						</div>
-						
-						<div class="col-md-5 wow animated fadeInRight">
-							<address class="contact-details">
-								<h3>Contact Me</h3>						
-								
-								<p><i class="fa fa-envelope"></i>cbhami02@louisville.edu</p>
-							</address>
-						</div>
-			
-					</div>
-				</div>
-			</section>
-			--> <!-- end Contact section --> 
-			
-		
-		</main>
-		
-		<footer id="footer">
-			<div class="container">
-				<div class="row text-center">
-					<div class="footer-content">
-						<div class="wow animated fadeInDown">
-							
-						<!-- <div class="footer-social">
-							<ul>
-								<li class="wow animated zoomIn"><a href="#"><i class="fa fa-thumbs-up fa-3x"></i></a></li>
-								<li class="wow animated zoomIn" data-wow-delay="0.3s"><a href="#"><i class="fa fa-twitter fa-3x"></i></a></li>
-								<li class="wow animated zoomIn" data-wow-delay="0.6s"><a href="#"><i class="fa fa-skype fa-3x"></i></a></li>
-								<li class="wow animated zoomIn" data-wow-delay="0.9s"><a href="#"><i class="fa fa-dribbble fa-3x"></i></a></li>
-								<li class="wow animated zoomIn" data-wow-delay="1.2s"><a href="#"><i class="fa fa-youtube fa-3x"></i></a></li>
-							</ul>
-						</div> -->
-						
-						<p id="update-date"></p>
+    <!-- Certifications -->
+    <section id="certifications">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Certifications</h2>
+          <p>Current credentials, with the full history in the interactive Tableau tracker below.</p>
+        </div>
+        <div class="badges reveal">
+          <span class="badge">PMP</span>
+          <span class="badge">PMI-DASSM</span>
+          <span class="badge">SHRM-SCP</span>
+          <span class="badge">Power BI Data Analyst Associate (PL-300)</span>
+          <span class="badge">Teams Administrator Associate</span>
+          <span class="badge">Azure, Azure Data, Power Platform and M365 Fundamentals</span>
+        </div>
+        <div class="embed-frame reveal">
+          <div class="tableauPlaceholder" id="viz1673458746937" style="position: relative">
+            <noscript><a href="https://public.tableau.com/views/MyCertificationTracker/Dashboard1"><img alt="Certification Dashboard" src="https://public.tableau.com/static/images/My/MyCertificationTracker/Dashboard1/1_rss.png" style="border: none"></a></noscript>
+            <object class="tableauViz" style="display:none;">
+              <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+              <param name="embed_code_version" value="3">
+              <param name="site_root" value="">
+              <param name="name" value="MyCertificationTracker&#47;Dashboard1">
+              <param name="tabs" value="no">
+              <param name="toolbar" value="yes">
+              <param name="static_image" value="https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;My&#47;MyCertificationTracker&#47;Dashboard1&#47;1.png">
+              <param name="animate_transition" value="yes">
+              <param name="display_static_image" value="yes">
+              <param name="display_spinner" value="yes">
+              <param name="display_overlay" value="yes">
+              <param name="display_count" value="yes">
+              <param name="language" value="en-US">
+            </object>
+          </div>
+        </div>
+      </div>
+    </section>
 
-						<script>
-							// JavaScript to update the date dynamically
-							const dateElement = document.getElementById("update-date");
-							const currentDate = new Date();
-							const options = { year: 'numeric', month: 'long', day: 'numeric' };
-							dateElement.innerHTML = `Updated ${currentDate.toLocaleDateString('en-US', options)}`;
-						</script>
-						
-					</div>
-				</div>
-			</div>
-		</footer>
-		
-		<!-- Essential jQuery Plugins
-		================================================== -->
-		<!-- Main jQuery -->
-        <script src="js/jquery-1.11.1.min.js"></script>
-		<!-- Twitter Bootstrap -->
-        <script src="js/bootstrap.min.js"></script>
-		<!-- Single Page Nav -->
-        <script src="js/jquery.singlePageNav.min.js"></script>
-		<!-- jquery.fancybox.pack -->
-        <script src="js/jquery.fancybox.pack.js"></script>
-		<!-- Google Map API -->
-		<script src="http://maps.google.com/maps/api/js?sensor=false"></script>
-		<!-- Owl Carousel -->
-        <script src="js/owl.carousel.min.js"></script>
-        <!-- jquery easing -->
-        <script src="js/jquery.easing.min.js"></script>
-        <!-- Fullscreen slider -->
-        <script src="js/jquery.slitslider.js"></script>
-        <script src="js/jquery.ba-cond.min.js"></script>
-		<!-- onscroll animation -->
-        <script src="js/wow.min.js"></script>
-		<!-- Custom Functions -->
-        <script src="js/main.js"></script>
-    </body>
+    <!-- Projects -->
+    <section id="projects" class="alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Featured Projects</h2>
+          <p>A few favorites. Click an image to see it full size, or open the live dashboard.</p>
+        </div>
+        <div class="grid-3">
+
+          <article class="card project reveal">
+            <a class="thumb" href="img/portfolio/item.jpg" target="_blank" rel="noopener"><img src="img/portfolio/item.jpg" alt="Power BI running dashboard showing distance by month, average speed and day-of-week trends" loading="lazy"></a>
+            <div class="body">
+              <span class="tag">Power BI</span>
+              <h3>MapMyRun Dashboard</h3>
+              <p>Five years of my running data: distance by month, average speed and day-of-week patterns.</p>
+              <div class="links">
+                <a href="https://app.powerbi.com/view?r=eyJrIjoiMjUzZjU5ZDYtNmQ3ZC00MWMxLTk3OWMtZmIwNDM3YzM1NjMwIiwidCI6ImRkMjQ2ZTRhLTU0MzQtNGUxNS04YWUzLTkxYWQ5Nzk3YjIwOSIsImMiOjN9&amp;pageName=ReportSection" target="_blank" rel="noopener"><i class="fa fa-external-link"></i> Live dashboard</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <a class="thumb" href="img/portfolio/item2.jpg" target="_blank" rel="noopener"><img src="img/portfolio/item2.jpg" alt="Looker Studio running dashboard built from data cleaned with pandas" loading="lazy"></a>
+            <div class="body">
+              <span class="tag">Python · Google Sheets API · Looker Studio</span>
+              <h3>MapMyRun Pipeline</h3>
+              <p>Data cleaned with pandas, pushed to Google Sheets through the API, and visualized in Looker Studio.</p>
+              <div class="links">
+                <a href="https://datastudio.google.com/s/ri5Ximf2H-Q" target="_blank" rel="noopener"><i class="fa fa-external-link"></i> Live dashboard</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <a class="thumb" href="img/portfolio/item3.jpg" target="_blank" rel="noopener"><img src="img/portfolio/item3.jpg" alt="Dashboard of ten years of Netflix viewing history" loading="lazy"></a>
+            <div class="body">
+              <span class="tag">Data Visualization</span>
+              <h3>Netflix Viewing History</h3>
+              <p>A fun look at ten years of my own viewing habits: what, when and how much.</p>
+              <div class="links">
+                <a href="img/portfolio/item3.jpg" target="_blank" rel="noopener"><i class="fa fa-search-plus"></i> View image</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <a class="thumb" href="img/portfolio/item4.jpg" target="_blank" rel="noopener"><img src="img/portfolio/item4.jpg" alt="Power BI customer churn dashboard" loading="lazy"></a>
+            <div class="body">
+              <span class="tag">Power BI · Competition Entry</span>
+              <h3>Customer Churn Dashboard</h3>
+              <p>Who leaves, when and why: a churn analysis built for a dashboard competition.</p>
+              <div class="links">
+                <a href="https://app.powerbi.com/view?r=eyJrIjoiMGQ5NzhiMDktNmQyNS00ZDZiLWIwMjgtZjI1YWRlNWJhZGI0IiwidCI6ImRkMjQ2ZTRhLTU0MzQtNGUxNS04YWUzLTkxYWQ5Nzk3YjIwOSIsImMiOjN9&amp;pageName=ReportSection" target="_blank" rel="noopener"><i class="fa fa-external-link"></i> Live dashboard</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <a class="thumb" href="img/portfolio/item5.jpg" target="_blank" rel="noopener"><img src="img/portfolio/item5.jpg" alt="Natural language processing analysis of a dissertation in Python" loading="lazy"></a>
+            <div class="body">
+              <span class="tag">Python · NLP</span>
+              <h3>Dissertation Text Analysis</h3>
+              <p>Natural language processing applied to my own dissertation: word frequencies, themes and sentiment.</p>
+              <div class="links">
+                <a href="https://github.com/Cbhami/Coraline/tree/master/NLP/NLP%20Dissertation" target="_blank" rel="noopener"><i class="fa fa-github"></i> Code on GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <a class="thumb" href="img/portfolio/item6.jpg" target="_blank" rel="noopener"><img src="img/portfolio/item6.jpg" alt="Power BI financial dashboard of vehicle sales by country, product and segment" loading="lazy"></a>
+            <div class="body">
+              <span class="tag">Power BI · Finance</span>
+              <h3>Vehicle Sales Financial Analysis</h3>
+              <p>Sales, profit and margin broken out by country, product and segment.</p>
+              <div class="links">
+                <a href="https://app.powerbi.com/view?r=eyJrIjoiMjE1YWY1OGYtYmRhOS00MDgwLTk5M2UtYWYwNWI2NTQ0MTljIiwidCI6ImRkMjQ2ZTRhLTU0MzQtNGUxNS04YWUzLTkxYWQ5Nzk3YjIwOSIsImMiOjN9&amp;pageName=ReportSection" target="_blank" rel="noopener"><i class="fa fa-external-link"></i> Live dashboard</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Notebooks -->
+    <section id="notebooks">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Jupyter Notebooks</h2>
+          <p>Favorite notebooks, all runnable in Google Colab.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card reveal">
+            <div class="icon"><i class="fa fa-database"></i></div>
+            <h3>SQL</h3>
+            <ul class="nb-list">
+              <li><i class="fa fa-file-code-o"></i><a href="https://colab.research.google.com/drive/1BZiqMf3lpS0YWhmtWpPXvavTHaccEOxa" target="_blank" rel="noopener">MySQL Python Connection</a></li>
+              <li><i class="fa fa-file-code-o"></i><a href="https://colab.research.google.com/drive/1y55ZVGFQ_0mztMtsXhY2Qq8MNACSnWZU" target="_blank" rel="noopener">AWS Python Connector</a></li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <div class="icon"><i class="fa fa-area-chart"></i></div>
+            <h3>R</h3>
+            <ul class="nb-list">
+              <li><i class="fa fa-file-code-o"></i><a href="https://colab.research.google.com/drive/1XnXGfJJnM3niCFauOFGbODufSuJOaBoV" target="_blank" rel="noopener">R Running Notebook</a></li>
+              <!-- TODO: The original page linked "R Machine Learning Notebook" to the same URL as the running notebook. Add its correct Colab link here:
+              <li><i class="fa fa-file-code-o"></i><a href="PASTE-URL" target="_blank" rel="noopener">R Machine Learning Notebook</a></li>
+              -->
+            </ul>
+          </div>
+          <div class="card reveal">
+            <div class="icon"><i class="fa fa-code"></i></div>
+            <h3>Python</h3>
+            <ul class="nb-list">
+              <li><i class="fa fa-file-code-o"></i><a href="https://colab.research.google.com/drive/1VsqOUbZ1MB8njpQoZJvtFhjvBtgMUE4N" target="_blank" rel="noopener">Regression</a></li>
+              <li><i class="fa fa-file-code-o"></i><a href="https://colab.research.google.com/drive/1Vss1yAj0T2hpzloN6lXkdf1misImvg3q" target="_blank" rel="noopener">IBM EDA and Supervised ML</a></li>
+              <li><i class="fa fa-file-code-o"></i><a href="https://colab.research.google.com/drive/1djpthkszlGtqOq1CMzXioYBXYzjc8wJX" target="_blank" rel="noopener">Twitter Analysis</a></li>
+              <li><i class="fa fa-file-code-o"></i><a href="https://colab.research.google.com/drive/1ampucUxuMhKBH2fpeGxODhh2G1TwNaoI" target="_blank" rel="noopener">NLP: Gatsby, Monty Python and Sherlock Holmes</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect -->
+    <section id="connect" class="connect">
+      <div class="container">
+        <h2>Let's Connect</h2>
+        <p>Questions, feedback or ideas for a project? Reach out on LinkedIn or take a look at my code.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/hamiltoncole/" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i> LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/Cbhami/Coraline" target="_blank" rel="noopener"><i class="fa fa-github"></i> GitHub</a>
+          <a class="btn btn-ghost" href="https://github.com/Cbhami/Coraline/blob/657c246797feeea137a6347bb24ae90ef19550f0/Resume%20Resources/Cole%20Hamilton%20Resume%20MAY%2025%20vda.pub.pdf" target="_blank" rel="noopener"><i class="fa fa-file-text-o"></i> Resume</a>
+          <a class="btn btn-ghost" href="https://twitter.com/Cbhami02" target="_blank" rel="noopener"><i class="fa fa-twitter"></i> X / Twitter</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">&copy; <span id="year">2026</span> Cole Hamilton · Last updated December 2026</div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('menu');
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Reveal on scroll
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 }) : null;
+    document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('visible'));
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Tableau certification tracker
+    (function () {
+      const div = document.getElementById('viz1673458746937');
+      const viz = div.getElementsByTagName('object')[0];
+      viz.style.width = '100%';
+      viz.style.height = div.offsetWidth > 500 ? (div.offsetWidth * 0.75) + 'px' : '1227px';
+      const s = document.createElement('script');
+      s.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+      viz.parentNode.insertBefore(s, viz);
+    })();
+  </script>
+</body>
 </html>
